@@ -1,0 +1,109 @@
+.dm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  font-weight: 500;
+  line-height: 1.25;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.dm-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.dm-btn--sm {
+  padding: var(--spacing-2) var(--spacing-3);
+  font-size: var(--font-size-xs);
+}
+
+.dm-btn--md {
+  padding: 10px var(--spacing-4);
+  font-size: var(--font-size-sm);
+}
+
+.dm-btn--lg {
+  padding: var(--spacing-3) var(--spacing-6);
+  font-size: var(--font-size-base);
+}
+
+.dm-btn--full {
+  width: 100%;
+}
+
+/* Variants */
+.dm-btn--primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.dm-btn--primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.dm-btn--secondary {
+  background-color: var(--color-surface-secondary);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.dm-btn--secondary:hover:not(:disabled) {
+  background-color: #e2e8f0;
+}
+
+.dm-btn--outline {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.dm-btn--outline:hover:not(:disabled) {
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.dm-btn--danger {
+  background-color: var(--color-danger);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.dm-btn--danger:hover:not(:disabled) {
+  background-color: #b91c1c;
+}
+
+/* Disabled & loading states */
+.dm-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.dm-btn--loading {
+  cursor: wait;
+}
+
+.dm-btn__spinner {
+  animation: dm-spin 0.8s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes dm-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
